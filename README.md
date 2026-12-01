@@ -125,3 +125,20 @@ O assistente utiliza bibliotecas carregadas sob demanda por CDN para interpretar
 - Seletor de temas recolhível (grade 5x3), rodapé institucional, atalho com IA compacto, Jogo dos 7 erros com 10 modelos ilustrados e acessibilidade WCAG 2.1 AA.
 - Rodapés sem o link “Abrir gerador”; crédito clicável para o GitHub do Professor Esmael.
 - Compatível com hospedagem estática no GitHub Pages; não exige servidor ou banco de dados.
+
+
+## Formulário de sugestões
+
+A página `sugestoes.html` incorpora o Google Forms de sugestões por `<iframe>` e é linkada no rodapé de todas as páginas ("Enviar sugestão"). Para trocar o formulário, edite o `src` do iframe em `sugestoes.html` (mantenha `?embedded=true`). O formulário exige internet; sem conexão, o site funciona normalmente e a página mostra o link para abrir o formulário em outra aba.
+
+### Aviso de sugestão após gerar PDF
+
+`js/feedback.js` abre uma janela de sugestões logo depois de qualquer PDF (chamada `window.askFeedback()` após cada `d.save`). Ela usa as cores do tema ativo. O usuário pode fechar ("Agora não"), parar os avisos ("Não mostrar este aviso novamente") e, depois de enviar, o aviso não volta.
+
+**Configuração para o formulário próprio (com o tema do site):** o Google não deixa estilizar o formulário incorporado, então o site envia as respostas direto ao Google Forms. Isso precisa dos números dos campos (`entry.N`):
+
+1. No Google Forms, menu ⋮ > *Obter link pré-preenchido*.
+2. Preencha **Nome** com `nome`, **E-mail** com `email` e **Sugestões de melhorias** com `sugestao`. Clique em *Obter link* e copie.
+3. Cole o link em `PREFILL_LINK` no início de `js/feedback.js`.
+
+Sem essa configuração, a janela mostra o formulário incorporado do Google (fundo branco, sem tema). Se renomear ou recriar perguntas no formulário, refaça os passos.

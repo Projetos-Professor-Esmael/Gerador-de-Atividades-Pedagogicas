@@ -1,5 +1,5 @@
-const C = 'gerador-atividades-v7';
-const F = ['./','index.html','cruzadinha.html','atividades.html','direitos.html','privacidade.html','LICENSE','bingo.html','associacao.html','memoria.html','quiz.html','embaralhadas.html','criptograma.html','estudo-caso.html','sete-erros.html','css/style.css','js/common.js','js/app.js','js/cruzadinha.js','js/activity-page.js','js/study-case.js','js/seven-errors.js','vendor/jspdf.umd.min.js','icon.svg','manifest.webmanifest'];
+const C = 'gerador-atividades-v9';
+const F = ['./','index.html','cruzadinha.html','atividades.html','direitos.html','privacidade.html','sugestoes.html','LICENSE','bingo.html','associacao.html','memoria.html','quiz.html','embaralhadas.html','criptograma.html','estudo-caso.html','sete-erros.html','css/style.css','js/common.js','js/app.js','js/cruzadinha.js','js/activity-page.js','js/study-case.js','js/seven-errors.js','js/feedback.js','vendor/jspdf.umd.min.js','icon.svg','manifest.webmanifest'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(F)))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request).then(response=>{const copy=response.clone();caches.open(C).then(c=>c.put(e.request,copy));return response}).catch(()=>caches.match('./index.html'))))});

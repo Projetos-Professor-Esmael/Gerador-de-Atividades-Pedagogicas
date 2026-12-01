@@ -283,3 +283,10 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
   .skip-link,.site-header,.activity-nav,.site-footer,.teacher-chat,.ai-helper,.model-box,.actions,form,#status-announcer{display:none!important}
   .preview-paper{border:0}
 }
+
+/* Formulário de sugestões (Google Forms incorporado) */
+.form-embed{margin:1rem 0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+.form-embed iframe{display:block;width:100%;height:1100px;border:0}
+.form-embed__note{font-size:.9rem;color:var(--mut)}
+@media(max-width:560px){.form-embed iframe{height:1300px}}
+@media print{.form-embed{display:none!important}}

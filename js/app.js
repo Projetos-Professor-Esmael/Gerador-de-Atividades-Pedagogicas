@@ -124,7 +124,7 @@ function pdfPuzzle(p, withKey) {
   };
   page(false);
   if (withKey) { d.addPage(); page(true); }
-  d.save(`caca-palavras-${LV[p.lv]}.pdf`);
+  d.save(`caca-palavras-${LV[p.lv]}.pdf`);window.askFeedback&&window.askFeedback();
 }
 
 /* ---------- Desenhos para colorir (arte vetorial gerada por código) ---------- */
@@ -222,7 +222,7 @@ $('#dlimg').onclick = async () => {
   const d = new window.jspdf.jsPDF({ unit: 'mm', format: 'a4' }), i = info();
   header(d, 'Hora de colorir!', { school: i.school, teacher: i.teacher });
   d.addImage(await svgToPng(drawing), 'PNG', 15, 52, 180, 180);
-  footer(d); d.save('desenho-para-colorir.pdf'); msg('PDF do desenho gerado.');
+  footer(d); d.save('desenho-para-colorir.pdf');window.askFeedback&&window.askFeedback(); msg('PDF do desenho gerado.');
 };
 $('#dlpng').onclick = async () => { const a = document.createElement('a'); a.href = await svgToPng(drawing); a.download = 'desenho-para-colorir.png'; a.click(); };
 

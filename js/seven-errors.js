@@ -354,7 +354,7 @@ $('#sevenPdf').onclick = async () => {
     let ky = 188; d.setFont('helvetica', 'normal').setFontSize(10);
     diffsOf(sc).forEach((t, i) => { const lines = d.splitTextToSize((i + 1) + '. ' + t, 182); d.text(lines, 14, ky); ky += lines.length * 5 + 2; });
   }
-  d.save('jogo-dos-7-erros.pdf');
+  d.save('jogo-dos-7-erros.pdf');window.askFeedback&&window.askFeedback();
   msg('PDF gerado. Verifique a pasta de downloads.');
 };
 

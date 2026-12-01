@@ -251,7 +251,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
 function footerHTML() {
   return `<div class="site-footer__grid">
 <section class="site-footer__block" aria-labelledby="ft-projeto"><p class="site-footer__title" id="ft-projeto">Gerador de Atividades Pedagógicas</p><p>Atividades pedagógicas gratuitas em PDF A4, geradas no navegador, sem cadastro e prontas para imprimir.</p></section>
-<nav class="site-footer__block" aria-label="Links institucionais"><p class="site-footer__title">Institucional</p><ul class="site-footer__links"><li><a href="atividades.html">Atividades</a></li><li><a href="direitos.html">Direitos Autorais</a></li><li><a href="privacidade.html">Política de Privacidade</a></li><li><a href="LICENSE">Licença MIT</a></li></ul></nav>
+<nav class="site-footer__block" aria-label="Links institucionais"><p class="site-footer__title">Institucional</p><ul class="site-footer__links"><li><a href="atividades.html">Atividades</a></li><li><a href="direitos.html">Direitos Autorais</a></li><li><a href="sugestoes.html">Enviar sugestão</a></li><li><a href="privacidade.html">Política de Privacidade</a></li><li><a href="LICENSE">Licença MIT</a></li></ul></nav>
 <section class="site-footer__block" aria-labelledby="ft-creditos"><p class="site-footer__title" id="ft-creditos">Créditos</p><p>Desenvolvido por <a href="https://github.com/Projetos-Professor-Esmael" target="_blank" rel="noopener noreferrer">Professor Esmael</a></p><p>© <span data-year>${new Date().getFullYear()}</span> Projetos pedagógicos.</p></section>
 </div>`;
 }
@@ -270,6 +270,7 @@ function initChrome() {
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initChrome); else initChrome();
 
 
+(function(){const s=document.createElement('script');s.src='js/feedback.js';s.defer=true;document.head.append(s);})();
 if ('serviceWorker' in navigator) window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 
 /* Assistente pedagógico local: orientação, leitura de materiais e extração de conceitos.

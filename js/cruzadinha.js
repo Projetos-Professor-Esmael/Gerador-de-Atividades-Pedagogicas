@@ -239,7 +239,7 @@ function pdfCz(p, withKey) {
   };
   page(false);
   if (withKey) { d.addPage(); page(true); }
-  d.save('cruzadinha.pdf');
+  d.save('cruzadinha.pdf');window.askFeedback&&window.askFeedback();
 }
 
 /* ---------- Eventos ---------- */
