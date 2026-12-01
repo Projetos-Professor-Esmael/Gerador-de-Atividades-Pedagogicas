@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gerador de Cruzadinha em PDF</title>
+<meta name="description" content="Gerador gratuito de atividades pedagógicas em PDF para o professor: caça-palavras, cruzadinha e desenhos para colorir a partir das suas palavras e dicas. Folha A4 com cabeçalho (escola, professor, tema), gabarito e grade que aproveita o espaço. Roda no navegador, sem cadastro, funciona offline e novas atividades estão a caminho.">
+<meta name="theme-color" content="#1a8fc4">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@700&family=Raleway:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a href="#conteudo-principal" class="skip-link">Pular para o conteúdo principal</a>
+<header class="site-header"><a class="brand" href="index.html"><span class="brand__mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" focusable="false"><path fill="currentColor" d="M4 4h16v4H4V4Zm0 6h7v10H4V10Zm9 0h7v4h-7v-4Zm0 6h7v4h-7v-4Z"/></svg></span><span>Gerador de Atividades Pedagógicas</span></a><div class="theme-slot" id="theme-slot"></div></header>
+<nav class="activity-nav" aria-label="Atividades"><a href="index.html">Caça-palavras</a><a href="cruzadinha.html" aria-current="page">Cruzadinha</a><a href="bingo.html">Bingo</a><a href="associacao.html">Associação</a><a href="memoria.html">Memória</a><a href="quiz.html">Quiz</a><a href="embaralhadas.html">Embaralhadas</a><a href="criptograma.html">Criptograma</a><a href="estudo-caso.html">Estudo de caso</a><a href="sete-erros.html">Jogo dos 7 erros</a></nav>
+<main id="conteudo-principal" tabindex="-1">
+<section class="card" aria-labelledby="t">
+<h1 id="t">Gerar cruzadinha</h1>
+<section class="model-box" aria-labelledby="models-title"><h2 id="models-title">Modelos prontos para aplicar</h2><p>Escolha uma área do conhecimento para preencher a lista. Você pode editar tudo antes de gerar.</p><div class="model-actions" id="exampleBank"></div></section>
+<section class="ai-helper" aria-labelledby="ai-title"><div class="ai-helper__col"><span class="eyebrow">ATALHO COM IA</span><h2 id="ai-title">Monte sua lista com uma IA</h2><p class="prompt-sample" id="promptText">Peça 10 ou mais itens no formato PALAVRA: dica curta, sobre o tema da aula e a turma.</p><button type="button" class="btn blue" id="copyPrompt">Copiar comando para IA</button></div><div class="ai-helper__col"><label for="aiPaste">Cole aqui a resposta da IA</label><textarea id="aiPaste" rows="4" placeholder="PALAVRA: definição ou dica curta"></textarea><p class="field-error" id="aiPaste-err" hidden>Cole primeiro a resposta da IA.</p><button type="button" class="btn ghost" id="useAiPaste">Aplicar lista</button></div></section>
+<form id="f">
+<label for="w">Palavras e dicas <small>(uma por linha: PALAVRA: dica)</small></label>
+<textarea id="w" rows="9" placeholder="ESTOQUE: Mercadorias guardadas para venda futura&#10;PRAZO: Tempo combinado para entregar&#10;KANBAN: Sistema de cartões que sinaliza o que produzir"></textarea>
+<div class="row"><output id="count" aria-live="off">0/30 palavras</output></div>
+<fieldset class="header-fields"><legend>Cabeçalho da atividade <small>(opcional)</small></legend><div class="field-grid"><div><label for="school">Escola</label><input id="school" type="text" maxlength="60" placeholder="Nome da escola" autocomplete="off"></div><div><label for="teacher">Professor(a)</label><input id="teacher" type="text" maxlength="50" placeholder="Nome do professor(a)" autocomplete="off"></div><div><label for="theme">Componente / Tema</label><input id="theme" type="text" maxlength="70" placeholder="Ex.: Gestão da Produção e Logística" autocomplete="off"></div></div></fieldset>
+<details><summary>Opções avançadas</summary>
+<label for="title">Título da folha</label><input type="text" id="title" maxlength="30" placeholder="Cruzadinha">
+<label class="chk"><input type="checkbox" id="key" checked> Incluir página de gabarito no PDF</label>
+</details>
+<div class="actions">
+<button class="btn green" type="submit">Gerar cruzadinha</button>
+</div>
+<p id="msg"></p>
+</form>
+</section>
+
+<section id="out" class="card" hidden aria-labelledby="h2">
+<h2 id="h2">Sua cruzadinha</h2>
+<div class="gw"><div id="xw" class="xw" aria-label="Grade da cruzadinha"></div></div>
+<div id="cl" class="clues"></div>
+<div class="actions">
+<label class="chk"><input type="checkbox" id="show"> Mostrar respostas</label>
+<button class="btn green" id="dl" type="button">Baixar PDF</button>
+<button class="btn ghost" id="again" type="button">Embaralhar de novo</button>
+</div>
+</section>
+
+<section class="card" aria-labelledby="h4">
+<h2 id="h4">Como usar</h2>
+<ol class="steps">
+<li><b>Escreva uma palavra por linha, com a dica depois dos dois pontos.</b> Exemplo: <code>ESTOQUE: Mercadorias guardadas para venda futura</code>. Acentos são removidos da grade. A dica é opcional: sem ela, a folha mostra só o número e a quantidade de letras.</li>
+<li><b>Preencha o cabeçalho (opcional).</b> Escola, professor(a) e tema aparecem na folha impressa. Os dados são os mesmos do caça-palavras e ficam salvos só no seu navegador.</li>
+<li><b>Clique em Gerar cruzadinha.</b> O site testa centenas de arranjos e escolhe o que deixa as casas maiores na folha. Se alguma palavra não cruzar com as outras, ela é listada e você pode embaralhar de novo.</li>
+<li><b>Baixe o PDF.</b> Sai em A4, com a grade numerada, dicas em duas colunas (horizontais e verticais) e gabarito na segunda página.</li>
+</ol>
+<details><summary>Dúvidas frequentes</summary>
+<p>Tudo é feito no seu navegador, nenhuma palavra é enviada a servidores. Funciona melhor com 12 a 25 palavras de tamanhos variados e que compartilhem letras. Palavras muito curtas ou com letras raras (como W, K, Y) encontram menos cruzamentos.</p></details>
+</section>
+</main>
+<footer class="site-footer" id="site-footer"><div class="site-footer__grid">
+<section class="site-footer__block" aria-labelledby="ft-projeto"><p class="site-footer__title" id="ft-projeto">Gerador de Atividades Pedagógicas</p><p>Atividades pedagógicas gratuitas em PDF A4, geradas no navegador, sem cadastro e prontas para imprimir.</p></section>
+<nav class="site-footer__block" aria-label="Links institucionais"><p class="site-footer__title">Institucional</p><ul class="site-footer__links"><li><a href="atividades.html">Atividades</a></li><li><a href="direitos.html">Direitos Autorais</a></li><li><a href="privacidade.html">Política de Privacidade</a></li><li><a href="LICENSE">Licença MIT</a></li></ul></nav>
+<section class="site-footer__block" aria-labelledby="ft-creditos"><p class="site-footer__title" id="ft-creditos">Créditos</p><p>Desenvolvido por <a href="https://github.com/Projetos-Professor-Esmael" target="_blank" rel="noopener noreferrer">Professor Esmael</a></p><p>© <span data-year>2026</span> Projetos pedagógicos.</p></section>
+</div></footer>
+<div id="status-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+<script src="vendor/jspdf.umd.min.js" defer></script>
+<script src="js/common.js" defer></script>
+<script src="js/cruzadinha.js" defer></script>
+</body>
+</html>
