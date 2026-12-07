@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f0fbf4">
+<title>Educa: Gerador de Atividades Pedagógicas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/theme.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="top-inner">
+    <a class="brand" href="#" aria-label="Página inicial">
+      <span class="brand-icon"><i data-lucide="book-open-check"></i></span>
+      <span class="brand-text">Educa<span>ATIVIDADES PEDAGÓGICAS</span></span>
+    </a>
+    <nav class="nav" aria-label="Navegação principal">
+      <a class="active" href="#atividades">Gerar atividades</a><a href="#curriculumGuide" id="navGuide">Guia por disciplina</a><a href="#como-usar">Como usar</a><a href="https://github.com/projetos-professor-esmael" target="_blank" rel="noopener">Sobre o projeto</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-button" id="themeToggle" aria-label="Escolher tema" aria-expanded="false"><i data-lucide="palette"></i></button>
+    </div>
+  </div>
+</header>
+<div class="theme-panel" id="themePanel" hidden>
+  <strong>Escolha uma aparência</strong>
+  <div class="themes">
+    <button class="theme-choice" data-theme="verde"><i style="background:linear-gradient(135deg,#08804a,#22c55e)"></i>Verde</button>
+    <button class="theme-choice" data-theme="lilas"><i style="background:linear-gradient(135deg,#7c3aed,#ec4899)"></i>Lilás</button>
+    <button class="theme-choice" data-theme="azul"><i style="background:linear-gradient(135deg,#0a67d0,#06b6d4)"></i>Azul</button>
+    <button class="theme-choice" data-theme="rosa"><i style="background:linear-gradient(135deg,#d61f69,#fb7185)"></i>Rosa</button>
+    <button class="theme-choice" data-theme="rustico"><i style="background:linear-gradient(135deg,#c2410c,#f59e0b)"></i>Laranja</button>
+    <button class="theme-choice" data-theme="escuro"><i style="background:linear-gradient(135deg,#0b1a1d,#2dd4bf)"></i>Escuro</button>
+  </div>
+</div>
+<main id="inicio">
+  <section class="hero">
+    <div><h1>Crie atividades, personalize, faça o download em PDF ou compartilhe.</h1>
+    <ol class="hero-steps" aria-label="Como funciona"><li><b>1</b> Escolha a atividade</li><li><b>2</b> Preencha o conteúdo</li><li><b>3</b> Baixe o PDF ou compartilhe</li></ol></div>
+  </section>
+  <div class="workspace" id="atividades" data-preview-position="right">
+    <button class="sidebar-restore" id="sidebarRestore" type="button" aria-label="Mostrar personalização" title="Mostrar personalização"><i data-lucide="panel-left-open"></i><span>Personalização</span></button>
+    <div class="left-stack" id="leftStack">
+      <section class="card activity-card">
+        <div class="card-heading"><div class="heading-main"><span class="section-icon"><i data-lucide="layout-grid"></i></span><div><h2>Escolha uma atividade</h2><p>Selecione o que você quer criar hoje</p></div></div><span class="step">PASSO 1 DE 3</span></div>
+        <div class="activity-filters" aria-label="Navegação das atividades">
+          <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">Todas</button>
+          <button type="button" class="filter-btn" data-filter="tea" aria-pressed="false">Adaptadas · TEA</button>
+        </div><div class="activity-grid" id="activityGrid"></div>
+      </section>
+      <details class="card curriculum-card" id="curriculumGuide">
+        <summary><span class="heading-main"><span class="section-icon"><i data-lucide="graduation-cap"></i></span><span class="summary-copy"><strong>Prefere começar por uma disciplina?</strong><small>Guia por área do conhecimento: escolha o componente e carregue um exemplo pronto</small></span></span><i class="summary-chevron" data-lucide="chevron-down"></i></summary>
+        <div class="curriculum-body">
+          <div class="curriculum-selects"><div><label for="curriculumArea">Área do conhecimento</label><select id="curriculumArea"></select></div><div><label for="curriculumDiscipline">Disciplina / componente</label><select id="curriculumDiscipline"></select></div></div>
+          <div class="curriculum-summary" id="curriculumSummary" aria-live="polite"></div>
+          <div class="curriculum-guide-label"><strong>Formatos recomendados para esta disciplina</strong><span>Ao selecionar, o exemplo é carregado no passo 2 e o campo Disciplina é preenchido. Você pode editar tudo antes de gerar o PDF.</span></div>
+          <div class="curriculum-recommendations" id="curriculumRecommendations"></div>
+          <div class="curriculum-selection" id="curriculumSelection" aria-live="polite"></div>
+          <div class="exam-note"><strong>ENEM e vestibulares:</strong> use os exemplos como ponto de partida para questões contextualizadas, interpretação de textos, tabelas, gráficos, situações-problema e argumentação. Revise o nível e o formato antes de aplicar.</div>
+        </div>
+      </details>
+      <section class="card form-card">
+        <div class="form-title-row"><div class="heading-main"><span class="section-icon"><i data-lucide="pencil-line"></i></span><div class="card-heading"><div><h2>Personalize sua atividade</h2><p>A prévia ao lado muda enquanto você digita</p></div></div></div><div class="form-title-side"><span class="step">PASSO 2 DE 3</span><button class="example-btn" id="exampleBtn" type="button"><i data-lucide="sparkles"></i> Usar exemplo</button></div></div>
+        <div class="label-row"><label for="words" id="wordsLabel">Conteúdo</label><span id="wordCount"></span></div>
+        <textarea id="words" spellcheck="false" placeholder="Digite ou cole seu conteúdo aqui..."></textarea>
+        <div class="field-hint"><i data-lucide="info"></i><span id="inputHint"></span></div>
+        <div class="form-options" id="optionsGrid"></div>
+        <div class="toggles">
+          <label class="toggle"><input type="checkbox" id="headerToggle"> Incluir cabeçalho (instituição, nome, turma e data)</label>
+          <label class="toggle"><input type="checkbox" id="keyToggle"> Incluir página de gabarito para o professor</label>
+        </div>
+        <div class="identification">
+          <div class="identification-heading"><i data-lucide="id-card"></i> Identificação e BNCC <span class="optional-tag">(opcional)</span></div>
+          <div class="identification-fields"><input id="school" aria-label="Instituição" placeholder="Instituição"><input id="teacher" aria-label="Professor ou professora" placeholder="Professor(a)"><input id="discipline" aria-label="Disciplina" placeholder="Disciplina"><input id="topic" aria-label="Tema" placeholder="Tema da atividade"><input id="student" aria-label="Nome do aluno" placeholder="Nome do aluno"><input id="classroom" aria-label="Turma" placeholder="Turma"><input id="date" aria-label="Data" placeholder="Data"><input id="skill" aria-label="Habilidade BNCC" placeholder="Habilidade (BNCC)"><input id="object" aria-label="Objeto de conhecimento" placeholder="Objeto de Conhecimento"><input id="expectation" aria-label="Expectativa de aprendizagem" placeholder="Expectativa de Aprendizagem"></div>
+        </div>
+        <div class="generate-row"><button class="button primary only-mobile" id="generateBtn" type="button"><i data-lucide="eye"></i> Ver prévia</button></div><div class="batch-bar"><span class="batch-info"><strong>Caderno de atividades</strong><small id="batchCount">Caderno vazio</small></span><button class="button secondary" id="addBatchBtn" type="button">＋ Adicionar esta atividade</button><button class="toolbar-btn" id="printBatchBtn" type="button">Imprimir caderno</button><button class="toolbar-btn" id="clearBatchBtn" type="button">Limpar caderno</button></div>
+        <div class="notice" id="notice" role="status"></div>
+      </section>
+      <aside class="support-strip" id="como-usar"><span class="support-icon"><i data-lucide="lightbulb"></i></span><div><strong>Como gerar o PDF?</strong><p>No passo 3, clique em “Imprimir ou salvar em PDF”, escolha “Salvar como PDF”, papel A4 e margens “Nenhuma”. A folha já vem com margens estreitas para aproveitar o papel. Para enviar a alguém, use “Compartilhar”.</p></div></aside>
+    </div>
+    <section class="card preview-card" id="previewCard">
+      <button class="preview-resize-handle resize-n" type="button" data-resize="n" aria-label="Redimensionar altura da prévia pelo topo" title="Arraste para aumentar ou diminuir a altura"><i data-lucide="grip-horizontal"></i></button>
+      <button class="preview-resize-handle resize-s" type="button" data-resize="s" aria-label="Redimensionar altura da prévia pela base" title="Arraste para aumentar ou diminuir a altura"><i data-lucide="grip-horizontal"></i></button>
+      <button class="preview-resize-handle resize-e" type="button" data-resize="e" aria-label="Redimensionar largura da prévia pela direita" title="Arraste para aumentar ou diminuir a largura"><i data-lucide="grip-vertical"></i></button>
+      <button class="preview-resize-handle resize-w" type="button" data-resize="w" aria-label="Redimensionar largura da prévia pela esquerda" title="Arraste para aumentar ou diminuir a largura"><i data-lucide="grip-vertical"></i></button>
+      <button class="preview-resize-handle resize-nw" type="button" data-resize="nw" aria-label="Redimensionar prévia pelo canto superior esquerdo" title="Arraste para redimensionar"><i data-lucide="grip"></i></button>
+      <button class="preview-resize-handle resize-ne" type="button" data-resize="ne" aria-label="Redimensionar prévia pelo canto superior direito" title="Arraste para redimensionar"><i data-lucide="grip"></i></button>
+      <button class="preview-resize-handle resize-sw" type="button" data-resize="sw" aria-label="Redimensionar prévia pelo canto inferior esquerdo" title="Arraste para redimensionar"><i data-lucide="grip"></i></button>
+      <button class="preview-resize-handle resize-se" type="button" data-resize="se" aria-label="Redimensionar prévia pelo canto inferior direito" title="Arraste para redimensionar"><i data-lucide="grip"></i></button>
+      <div class="preview-header"><div class="heading-main"><span class="section-icon"><i data-lucide="eye"></i></span><div class="card-heading"><div><h2>Prévia da atividade</h2><p>Cada folha vira uma página A4</p></div></div></div><span class="step">PASSO 3 DE 3</span></div>
+      <div class="preview-toolbar"><span class="preview-label">Folhas · <span id="pageCount">—</span></span><div class="toolbar-actions"><button class="toolbar-btn" id="zoomBtn" type="button"><i data-lucide="zoom-in"></i> <span>Ampliar</span></button><button class="toolbar-btn" id="shuffleBtn" type="button" title="Gera outra versão com o mesmo conteúdo (nova grade, nova ordem)"><i data-lucide="shuffle"></i> Nova versão</button></div></div>
+      <div class="preview-layout-tools" aria-label="Organização da área de trabalho">
+        <button class="toolbar-btn sidebar-toggle" id="sidebarToggle" type="button" aria-expanded="true" aria-controls="leftStack"><i data-lucide="panel-left-close"></i><span>Recolher personalização</span></button>
+        <button class="toolbar-btn" id="resetPreviewSize" type="button"><i data-lucide="maximize-2"></i> Restaurar tamanho</button>
+      </div>
+      <div class="paper-wrap" id="paperWrap"><div class="pages" id="pages"></div></div>
+      <div class="preview-bottom"><div class="preview-hint"><i data-lucide="info"></i> <span id="previewHint"></span></div><div class="preview-actions"><button class="button secondary" id="shareBtn" type="button"><i data-lucide="share-2"></i> Compartilhar</button><button class="button primary download" id="printBtn" type="button"><i data-lucide="download"></i> Imprimir ou salvar em PDF</button></div></div>
+    </section>
+  </div>
+</main>
+
+<div class="share-modal-backdrop" id="shareModal" hidden>
+  <section class="share-modal" role="dialog" aria-modal="true" aria-labelledby="shareTitle">
+    <div class="share-modal-head">
+      <div><span class="share-kicker">COMPARTILHAR</span><h2 id="shareTitle">Enviar esta atividade</h2><p>Tudo o que está na prévia vai junto, seja qual for o caminho escolhido.</p></div>
+      <button class="icon-button" id="closeShare" type="button" aria-label="Fechar compartilhamento"><i data-lucide="x"></i></button>
+    </div>
+    <div class="share-summary" aria-live="polite">
+      <strong>O que será enviado</strong>
+      <ul>
+        <li><i data-lucide="file-text"></i><span id="shareSumPdf">PDF da atividade</span></li>
+        <li><i data-lucide="link"></i><span>Link que reabre a mesma atividade, com conteúdo, cabeçalho, BNCC e configurações</span></li>
+        <li><i data-lucide="message-square-text"></i><span>Mensagem de apresentação (editável abaixo)</span></li>
+      </ul>
+    </div>
+    <label class="share-msg-label" for="shareMessage">Mensagem que acompanha o envio</label>
+    <textarea id="shareMessage" rows="7" spellcheck="false" aria-describedby="shareMsgNote"></textarea>
+    <div class="share-msg-row"><small id="shareMsgNote">O link e o endereço do site fazem parte da mensagem.</small><button class="toolbar-btn" id="copyShareMsg" type="button"><i data-lucide="copy"></i> Copiar mensagem</button></div>
+    <div class="share-status" id="shareStatus" role="status">Escolha como deseja enviar.</div>
+    <div class="share-options">
+      <button class="share-option" type="button" data-share-destination="native"><i data-lucide="smartphone"></i><span><strong>Enviar pelo aparelho</strong><small>PDF e mensagem juntos para WhatsApp, Gmail e outros apps</small></span><i data-lucide="chevron-right"></i></button>
+      <button class="share-option" type="button" data-share-destination="whatsapp"><i data-lucide="message-circle"></i><span><strong>WhatsApp</strong><small>Abre a conversa com a mensagem e o link; o PDF é baixado para anexar</small></span><i data-lucide="external-link"></i></button>
+      <button class="share-option" type="button" data-share-destination="gmail"><i data-lucide="mail"></i><span><strong>Gmail</strong><small>Abre o e-mail com assunto, mensagem e link; o PDF é baixado para anexar</small></span><i data-lucide="external-link"></i></button>
+      <button class="share-option" type="button" data-share-destination="drive"><i data-lucide="hard-drive"></i><span><strong>Google Drive</strong><small>Baixa o PDF e abre o Drive para você enviar o arquivo</small></span><i data-lucide="external-link"></i></button>
+      <button class="share-option" type="button" data-share-destination="download"><i data-lucide="monitor-down"></i><span><strong>Baixar o PDF</strong><small>Salva o arquivo neste computador</small></span><i data-lucide="chevron-right"></i></button>
+      <button class="share-option" type="button" data-share-destination="link"><i data-lucide="link"></i><span><strong>Copiar link da atividade</strong><small>Quem abrir vê a mesma folha, pronta para imprimir</small></span><i data-lucide="copy"></i></button>
+    </div>
+    <p class="share-footnote">Por segurança, WhatsApp, Gmail e Drive não aceitam anexos automáticos: o navegador baixa o PDF e você o anexa com um toque. O Educa não envia nada sem a sua ação.</p>
+  </section>
+</div>
+
+<footer><div class="footer-inner"><span>Feito com carinho para professores e educadores. ✨</span><span>Um projeto de <a href="https://github.com/projetos-professor-esmael" target="_blank" rel="noopener">Professor Esmael</a> · Seus dados ficam neste navegador.</span></div></footer>
+<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+<script src="js/core/utils.js"></script>
+<script src="js/core/site.js"></script>
+<script src="js/model/activities.js"></script>
+<script src="js/model/activities-new.js"></script>
+<script src="js/model/activities-tea.js"></script>
+<script src="js/model/banks.js"></script>
+<script src="js/model/banks-extra.js"></script>
+<script src="js/model/curriculum.js"></script>
+<script src="js/model/state.js"></script>
+<script src="js/model/parsers.js"></script>
+<script src="js/model/parsers-new.js"></script>
+<script src="js/model/banks-tea.js"></script>
+<script src="js/model/parsers-tea.js"></script>
+<script src="js/model/batch.js"></script>
+<script src="js/model/share.js"></script>
+<script src="js/model/examples.js"></script>
+<script src="js/view/theme.js"></script>
+<script src="js/view/layout.js"></script>
+<script src="js/view/algorithms.js"></script>
+<script src="js/view/art.js"></script>
+<script src="js/view/builders.js"></script>
+<script src="js/view/builders-new.js"></script>
+<script src="js/view/builders-tea.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" referrerpolicy="no-referrer"></script>
+<script src="js/controller/controller.js"></script>
+</body>
+</html>

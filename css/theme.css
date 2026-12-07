@@ -1,0 +1,72 @@
+/* TEMA VIVO. As cores de cada tema vêm de js/view/theme.js (setTheme); aqui só aplicamos as variáveis. */
+:root{--a:#22c55e;--b:#facc15;--tint:#e4f9ec;--tint2:#c4f0d6;--on:#fff;--bg:#f0fbf4;--border:#cfe9d9;--border:color-mix(in srgb,var(--green) 20%,#fff)}
+body{background:radial-gradient(1100px 480px at 88% -8%,color-mix(in srgb,var(--a) 16%,transparent),transparent 62%),radial-gradient(900px 460px at -6% 2%,color-mix(in srgb,var(--b) 16%,transparent),transparent 58%),var(--bg);background-attachment:fixed}
+/* topo */
+.topbar{border-bottom:0;position:relative;box-shadow:0 8px 24px -16px color-mix(in srgb,var(--green) 60%,transparent)}
+.topbar:after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:linear-gradient(90deg,var(--green),var(--a),var(--b))}
+.brand-icon{background:linear-gradient(135deg,var(--green),var(--a));color:#fff}
+.nav{gap:10px}
+.nav a{padding:7px 13px;border-radius:999px}
+.nav a:hover{background:var(--tint);color:var(--green)}
+.nav a.active{background:var(--tint);color:var(--green)}
+.nav a.active:after{display:none}
+.icon-button{background:var(--tint);border-color:transparent;color:var(--green)}
+.help-link{background:linear-gradient(135deg,var(--green),var(--a));color:var(--on);border:0}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible{outline-color:var(--a)}
+/* títulos e cartões */
+.eyebrow{color:var(--green)}
+.eyebrow:before{background:linear-gradient(90deg,var(--green),var(--a))}
+h1{background:linear-gradient(90deg,var(--ink) 35%,var(--green));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-note{background:var(--tint);border-color:var(--tint2);color:var(--green)}
+.hero-note svg{color:var(--green)}
+.card{border-color:var(--border);box-shadow:0 14px 34px -22px color-mix(in srgb,var(--green) 55%,transparent)}
+.section-icon{background:var(--tint);color:var(--green)}
+.form-title-row .section-icon{background:color-mix(in srgb,var(--b) 30%,#fff);color:#92400e}
+.preview-header .section-icon{background:color-mix(in srgb,var(--a) 22%,#fff);color:var(--green-dark)}
+.step{color:var(--green);background:var(--tint);padding:4px 9px;border-radius:999px}
+/* atividades: cada uma com sua cor (--c definido em controller.js) */
+.activity{--c:var(--green);border:1.5px solid color-mix(in srgb,var(--c) 24%,#fff);background:color-mix(in srgb,var(--c) 7%,#fff);color:#47584c}
+.activity svg{color:var(--c);stroke-width:2.1}
+.activity:hover{border-color:var(--c);background:color-mix(in srgb,var(--c) 15%,#fff);color:var(--ink);transform:translateY(-2px)}
+.activity.active{border-color:var(--c);background:color-mix(in srgb,var(--c) 20%,#fff);color:var(--ink);box-shadow:0 8px 16px -10px var(--c),inset 0 0 0 1px var(--c)}
+/* formulário */
+textarea,input,select{border-color:var(--border);background:color-mix(in srgb,var(--tint) 40%,#fff)}
+textarea:focus,input:focus,select:focus{border-color:var(--green);box-shadow:0 0 0 3px color-mix(in srgb,var(--green) 20%,transparent)}
+.field-hint svg,.identification-heading svg{color:var(--green)}
+.example-btn{background:var(--tint);border-color:var(--tint2);color:var(--green)}
+.button.primary{background:linear-gradient(135deg,var(--green),color-mix(in srgb,var(--green) 55%,var(--a)));color:var(--on);box-shadow:0 10px 20px -10px var(--green)}
+.button.primary:hover{background:linear-gradient(135deg,var(--green-dark),var(--green))}
+.button.secondary{background:var(--tint);color:var(--green);border-color:var(--tint2)}
+.toolbar-btn{background:var(--tint);border-color:transparent;color:var(--green)}
+.toolbar-btn.on{background:var(--green);color:var(--on)}
+.live-tag{background:var(--tint);color:var(--green)}
+.live-tag:before{background:var(--a);box-shadow:0 0 0 3px color-mix(in srgb,var(--a) 30%,transparent)}
+.paper-wrap{background:var(--tint);border-color:var(--tint2)}
+.empty strong{color:var(--green)}
+.support-strip{background:linear-gradient(135deg,var(--tint),color-mix(in srgb,var(--b) 22%,#fff));border-color:var(--tint2)}
+.support-icon{background:var(--green);color:var(--on)}
+.support-strip strong{color:var(--green-dark)}
+.support-strip a{color:var(--green)}
+.theme-choice:hover{border-color:var(--green)}
+.theme-choice i{border-color:#fff;box-shadow:0 2px 6px rgba(0,0,0,.18)}
+body>footer{border-top:3px solid var(--tint2)}
+.footer-inner a{color:var(--green)}
+/* tema escuro vivo */
+body.dark{--surface:#12272b;--ink:#e6f4f1;--muted:#9bb8b3;--border:#24464a;--bg:#0b1a1d;--shadow:none}
+body.dark .card{box-shadow:none}
+body.dark h1{background:linear-gradient(90deg,#fff 30%,var(--green));-webkit-background-clip:text;background-clip:text}
+body.dark .activity{background:color-mix(in srgb,var(--c) 14%,#12272b);border-color:color-mix(in srgb,var(--c) 45%,#12272b);color:#d6ece8}
+body.dark .activity.active{background:color-mix(in srgb,var(--c) 32%,#12272b);border-color:var(--c)}
+body.dark .toolbar-btn,body.dark .example-btn,body.dark .button.secondary{background:var(--tint);color:var(--green);border-color:var(--tint2)}
+body.dark .toolbar-btn.on{background:var(--green);color:var(--on)}
+body.dark input,body.dark textarea,body.dark select{background:#0f2124;border-color:#2b5459;color:var(--ink)}
+body.dark label,body.dark .toggle,body.dark .identification-heading{color:#bfe0da}
+body.dark .paper-wrap{background:#0f2124;border-color:#24464a}
+body.dark .support-strip{background:linear-gradient(135deg,#17363a,#2f3a1b);border-color:#24464a}
+body.dark .support-strip p{color:#9bb8b3}
+body.dark .section-icon{background:var(--tint);color:var(--green)}
+body.dark .brand-icon{background:linear-gradient(135deg,var(--green),var(--a));color:var(--on)}
+body.dark .hero-note{background:var(--tint);border-color:var(--tint2)}
+body.dark .identification{border-color:var(--border)}
+body.dark .nav a{color:#bcd6d1}
+body.dark .nav a.active,body.dark .nav a:hover{color:var(--green)}
