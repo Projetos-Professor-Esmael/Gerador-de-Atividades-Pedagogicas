@@ -1,3 +1,5 @@
+Acesse aqui: https://projetos-professor-esmael.github.io/Gerador-de-Atividades-Pedagogicas/
+
 # Educa: Gerador de Atividades Pedagógicas
 
 Aplicação web que gera atividades prontas para imprimir em **PDF A4**, com folha do aluno e página de gabarito. Tudo roda no navegador: não há servidor, cadastro ou envio de dados.
